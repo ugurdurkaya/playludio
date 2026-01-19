@@ -1,0 +1,17 @@
+{
+    "concept_id": "classic",
+    "concept_name": "Klasik",
+    "concept_desc": "Rastgele Türkçe kelimeler.",
+    "concept_data": [
+        "KALEM",
+        "SILGI",
+        "MASA",
+        "KITAP",
+        "BILGI",
+        "SEVGI",
+        "HAYAT",
+        "MUTLU",
+        "GUZEL",
+        "AKILLI"
+    ]
+}

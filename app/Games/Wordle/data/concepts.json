@@ -1,0 +1,20 @@
+[
+  {
+    "id": "footballers",
+    "name": "Futbolcular",
+    "desc": "Ünlü futbolcuları tahmin et.",
+    "file": "footballers.json"
+  },
+  {
+    "id": "cities",
+    "name": "Şehirler",
+    "desc": "Dünya şehirlerini bul.",
+    "file": "cities.json"
+  },
+  {
+    "id": "classic",
+    "name": "Klasik",
+    "desc": "Rastgele Türkçe kelimeler.",
+    "file": "classic.json"
+  }
+]
