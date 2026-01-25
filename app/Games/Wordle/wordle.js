@@ -6,6 +6,7 @@ class WordleGame {
         this.isGameOver = false;
         this.guesses = []; // Start with first row
         this.keyboardState = {}; // Klavye durumlarını takip et
+        this.isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
         
         this.init();
     }
@@ -30,19 +31,36 @@ class WordleGame {
     init() {
         this.createGrid();
         this.createKeyboard();
-        document.addEventListener('keydown', (e) => this.handleKey(e.key));
+        
+        // Fiziksel klavye - sadece mobil değilse
+        if (!this.isMobile) {
+            this.physicalKeyboardHandler = (e) => this.handleKey(e.key);
+            document.addEventListener('keydown', this.physicalKeyboardHandler);
+        }
     }
 
     createGrid() {
         const board = document.getElementById('board');
         board.style.gridTemplateColumns = `repeat(${this.targetLength}, 1fr)`;
         
+        // Harf sayısına göre responsive boyutlar
+        let tileSize;
+        if (this.targetLength <= 5) {
+            tileSize = 'w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 text-xl sm:text-2xl md:text-3xl';
+        } else if (this.targetLength <= 7) {
+            tileSize = 'w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-lg sm:text-xl md:text-2xl';
+        } else if (this.targetLength <= 9) {
+            tileSize = 'w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-base sm:text-lg md:text-xl';
+        } else {
+            tileSize = 'w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-sm sm:text-base md:text-lg';
+        }
+        
         // 6 deneme hakkı
         for (let i = 0; i < 6; i++) {
             for (let j = 0; j < this.targetLength; j++) {
                 const tile = document.createElement('div');
                 tile.id = `tile-${i}-${j}`;
-                tile.className = 'w-14 h-14 border-2 border-slate-600 flex items-center justify-center text-3xl font-bold uppercase transition-all duration-300';
+                tile.className = `${tileSize} border-2 border-slate-600 flex items-center justify-center font-bold uppercase transition-all duration-300 rounded`;
                 board.appendChild(tile);
             }
         }

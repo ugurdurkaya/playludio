@@ -75,10 +75,26 @@ class Wordle
 
     public function showSelect($slug)
     {
-        View::render('Games/Wordle/select', [
+        $seoData = [
+            'title' => 'Wordle Türkçe - Konsept Seç | Play Ludio',
+            'seo_description' => 'Wordle Türkçe oyna! Klasik kelimeler, futbolcular, şehirler ve daha fazla konsept ile kelime tahmin oyunu. Ücretsiz ve eğlenceli!',
+            'seo_keywords' => 'wordle türkçe, wordle konsept, kelime oyunu, futbolcu tahmin, şehir tahmin, kelime bulmaca',
+            'og_title' => 'Wordle Türkçe - Konsept Seç',
+            'og_description' => 'Farklı konseptlerle Wordle oyna! Klasik kelimeler, futbolcular, şehirler ve daha fazlası.',
+            'og_image' => '/assets/images/wordle-og.jpg',
+            'og_url' => 'https://' . $_SERVER['HTTP_HOST'] . '/oyun/' . $slug,
+            'twitter_card' => 'summary_large_image',
+            'twitter_title' => 'Wordle Türkçe - Konsept Seç',
+            'twitter_description' => 'Farklı konseptlerle Wordle oyna! Klasik kelimeler, futbolcular, şehirler ve daha fazlası.',
+            'twitter_image' => '/assets/images/wordle-twitter.jpg',
+            'canonical_url' => 'https://' . $_SERVER['HTTP_HOST'] . '/oyun/' . $slug,
+            'robots' => 'index, follow',
+            'author' => 'Play Ludio',
             'game' => $this->getGameInfo(),
             'slug' => $slug
-        ]);
+        ];
+        
+        View::render('Games/Wordle/select', $seoData);
     }
 
     public function play()
@@ -108,10 +124,27 @@ class Wordle
             }
         }
 
-        View::render('Games/Wordle/play', [
+        // Konsepte göre SEO bilgilerini oluştur
+        $seoData = [
+            'title' => "Wordle {$conceptName} - Kelime Tahmin Oyunu | Play Ludio",
+            'seo_description' => "{$conceptName} konsepti ile Wordle oyna! 6 denemede doğru kelimeyi tahmin et. Türkçe kelime oyunu, ücretsiz ve eğlenceli.",
+            'seo_keywords' => "wordle {$conceptName}, wordle türkçe, {$conceptName} kelime oyunu, kelime tahmin, wordle oyna",
+            'og_title' => "Wordle {$conceptName} - Kelime Tahmin Oyunu",
+            'og_description' => "{$conceptName} konsepti ile Wordle oyna! 6 denemede doğru kelimeyi tahmin et.",
+            'og_image' => '/assets/images/wordle-og.jpg',
+            'og_url' => 'https://' . $_SERVER['HTTP_HOST'] . '/oyun/wordle/oyna?concept=' . $concept,
+            'twitter_card' => 'summary_large_image',
+            'twitter_title' => "Wordle {$conceptName}",
+            'twitter_description' => "{$conceptName} konsepti ile Wordle oyna! 6 denemede doğru kelimeyi tahmin et.",
+            'twitter_image' => '/assets/images/wordle-twitter.jpg',
+            'canonical_url' => 'https://' . $_SERVER['HTTP_HOST'] . '/oyun/wordle/oyna?concept=' . $concept,
+            'robots' => 'index, follow',
+            'author' => 'Play Ludio',
             'targetLength' => mb_strlen($word, 'UTF-8'),
             'conceptName' => $conceptName
-        ]);
+        ];
+
+        View::render('Games/Wordle/play', $seoData);
     }
 
     /**
@@ -120,18 +153,14 @@ class Wordle
      */
     private function normalizeForComparison($text, $conceptId)
     {
-        // Yabancı kelime konseptleri (esnek eşleşme)
-        $foreignConcepts = ['footballers', 'cities'];
-        
+        $foreignConcepts = ['footballers'];
         if (in_array($conceptId, $foreignConcepts)) {
-            // Türkçe karakterleri İngilizce karşılıklarına çevir
             $text = str_replace(
                 ['İ', 'I', 'Ö', 'Ü', 'Ş', 'Ğ', 'Ç'],
                 ['I', 'I', 'O', 'U', 'S', 'G', 'C'],
                 $text
             );
         }
-        
         return $text;
     }
 

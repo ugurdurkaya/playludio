@@ -73,7 +73,7 @@
                 </div>
             </div>
             <div class="mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-xs font-bold uppercase tracking-widest">
-                &copy; 2024 LingoHub Bilgi Oyunları Platformu. Tüm hakları saklıdır.
+                &copy; <script>document.write(new Date().getFullYear());</script> PlayLudio. Tüm hakları saklıdır.
             </div>
         </div>
     </footer>

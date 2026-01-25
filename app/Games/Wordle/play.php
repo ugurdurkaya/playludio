@@ -1,4 +1,4 @@
-<div class="flex flex-col items-center justify-center min-h-[80vh] w-full px-4">
+<div class="flex flex-col items-center justify-center min-h-[85vh] w-full px-2 sm:px-4 py-4">
     <div id="message" class="hidden fixed top-20 bg-slate-100 text-slate-900 px-6 py-3 rounded-lg font-bold shadow-xl z-50"></div>
     
     <!-- Tutorial Popup -->
@@ -100,28 +100,30 @@
             </div>
         </div>
     </div>
-    <div class="mt-12 text-center">
-        <h2 class="text-2xl font-bold bg-clip-text bg-gradient-to-r text-purple-400">
+    <div class="mt-2 sm:mt-4 md:mt-6 text-center">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold bg-clip-text bg-gradient-to-r text-purple-400">
             WORDLE - <?= strtoupper($conceptName) ?>
         </h2>
-        <p class="text-slate-500 text-sm mt-1"><?= $targetLength ?> Harfli</p>
+        <p class="text-slate-500 text-xs sm:text-sm md:text-base mt-1"><?= $targetLength ?> Harfli</p>
     </div>
-    <div id="board" class="grid gap-2 mb-8 p-4"></div>
-    <div id="keyboard" class="w-full max-w-2xl px-2">
+    <!-- Responsive grid: farklı harf sayıları için farklı boyutlar -->
+    <div id="board" class="grid gap-1 sm:gap-2 md:gap-2.5 mb-4 sm:mb-6 md:mb-8 p-2 sm:p-3 md:p-4 w-full mx-auto" style="max-width: fit-content;" data-length="<?= $targetLength ?>"></div>
+    <!-- Mobil uyumlu klavye -->
+    <div id="keyboard" class="w-full max-w-2xl px-1 sm:px-2 pb-safe">
         <?php
         $rows = ['QWERTYUIOPĞÜ', 'ASDFGHJKLŞİ', 'ZXCVBNMÖÇ'];
         foreach ($rows as $row): ?>
-            <div class="flex justify-center gap-1.5 mb-2">
+            <div class="flex justify-center gap-1 sm:gap-1.5 mb-1.5 sm:mb-2">
                 <?php if ($row === $rows[2]): ?>
-                    <button onclick="game.handleKey('ENTER')" class="px-3 py-4 rounded font-bold bg-slate-600 hover:bg-slate-500 text-xs sm:text-sm">ENTER</button>
+                    <button onclick="game.handleKey('ENTER')" class="px-2 sm:px-3 py-3 sm:py-4 rounded font-bold bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-xs sm:text-sm touch-manipulation">ENTER</button>
                 <?php endif; ?>
                 <?php foreach (str_split_unicode($row) as $key): ?>
-                    <button onclick="game.handleKey('<?= $key ?>')" class="w-8 h-14 sm:w-10 sm:h-14 rounded font-bold bg-slate-700 hover:bg-slate-600 text-sm sm:text-base transition-colors" data-key="<?= $key ?>">
+                    <button onclick="game.handleKey('<?= $key ?>')" class="w-7 h-12 sm:w-10 sm:h-14 rounded font-bold bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-sm sm:text-base transition-colors touch-manipulation" data-key="<?= $key ?>">
                         <?= $key ?>
                     </button>
                 <?php endforeach; ?>
                 <?php if ($row === $rows[2]): ?>
-                    <button onclick="game.handleKey('BACKSPACE')" class="px-3 py-4 rounded font-bold bg-slate-600 hover:bg-slate-500 text-xs sm:text-sm">⌫</button>
+                    <button onclick="game.handleKey('BACKSPACE')" class="px-2 sm:px-3 py-3 sm:py-4 rounded font-bold bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-xs sm:text-sm touch-manipulation">⌫</button>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
@@ -131,6 +133,20 @@
 <script>
     const targetLength = <?= $targetLength ?>;
     const game = new WordleGame(targetLength);
+    
+    // Mobil cihazlarda fiziksel klavyeyi devre dışı bırak
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+        // Input elementlerini engelle
+        document.addEventListener('focusin', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                e.target.blur();
+            }
+        });
+        
+        // Fiziksel klavye eventlerini devre dışı bırak
+        document.removeEventListener('keydown', game.physicalKeyboardHandler);
+    }
 
     // Tutorial Popup Functions
     function showTutorial() {

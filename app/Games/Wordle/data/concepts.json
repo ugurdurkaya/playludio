@@ -6,10 +6,10 @@
     "file": "footballers.json"
   },
   {
-    "id": "cities",
-    "name": "Şehirler",
-    "desc": "Dünya şehirlerini bul.",
-    "file": "cities.json"
+    "id": "turkey-cities",
+    "name": "Türkiye Şehirleri",
+    "desc": "Türkiye'nin şehirlerini bul.",
+    "file": "turkey-cities.json"
   },
   {
     "id": "classic",

@@ -9,7 +9,7 @@ class HomeController
     public function index()
     {
         $seoData = [
-            'title' => 'Play Ludio - Eğlenceli Kelime Oyunları | Wordle Türkçe',
+            'title' => 'PlayLudio - Eğlenceli Kelime Oyunları | Wordle Türkçe',
             'seo_description' => 'Play Ludio ile Türkçe kelime oyunları oyna! Wordle, kelime bulmaca ve daha fazlası. Ücretsiz, eğlenceli ve eğitici oyunlar.',
             'seo_keywords' => 'wordle türkçe, kelime oyunu, bilgi yarışması, kelime bulmaca, türkçe oyun, online oyun, ücretsiz oyun',
             'og_title' => 'Play Ludio - Türkçe Kelime Oyunları',
