@@ -1,20 +1,8 @@
 [
-  {
-    "id": "footballers",
-    "name": "Futbolcular",
-    "desc": "Ünlü futbolcuları tahmin et.",
-    "file": "footballers.json"
-  },
-  {
-    "id": "turkey-cities",
-    "name": "Türkiye Şehirleri",
-    "desc": "Türkiye'nin şehirlerini bul.",
-    "file": "turkey-cities.json"
-  },
-  {
-    "id": "classic",
-    "name": "Klasik",
-    "desc": "Rastgele Türkçe kelimeler.",
-    "file": "classic.json"
-  }
+    {
+        "id": "turkey-cities",
+        "name": "Türkiye Şehirleri",
+        "desc": "Türkiye'nin şehirlerini bul.",
+        "file": "turkey-cities.json"
+    }
 ]

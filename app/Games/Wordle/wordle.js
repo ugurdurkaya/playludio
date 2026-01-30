@@ -37,6 +37,36 @@ class WordleGame {
             this.physicalKeyboardHandler = (e) => this.handleKey(e.key);
             document.addEventListener('keydown', this.physicalKeyboardHandler);
         }
+        
+        // Mobilde çift tıklama zoom'unu engelle
+        if (this.isMobile) {
+            this.preventDoubleClickZoom();
+        }
+    }
+    
+    preventDoubleClickZoom() {
+        let lastTouchEnd = 0;
+        let lastTouchX = 0;
+        let lastTouchY = 0;
+        
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            const touch = e.changedTouches[0];
+            const currentX = touch.clientX;
+            const currentY = touch.clientY;
+            
+            // Sadece aynı konuma (±20px tolerans) yapılan çift tıklamaları engelle
+            const isSameLocation = Math.abs(currentX - lastTouchX) < 20 && 
+                                   Math.abs(currentY - lastTouchY) < 20;
+            
+            if (now - lastTouchEnd <= 300 && isSameLocation) {
+                e.preventDefault();
+            }
+            
+            lastTouchEnd = now;
+            lastTouchX = currentX;
+            lastTouchY = currentY;
+        }, { passive: false });
     }
 
     createGrid() {

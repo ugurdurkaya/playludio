@@ -1,6 +1,6 @@
 <div class="flex flex-col items-center justify-center min-h-[85vh] w-full px-2 sm:px-4 py-4">
     <div id="message" class="hidden fixed top-20 bg-slate-100 text-slate-900 px-6 py-3 rounded-lg font-bold shadow-xl z-50"></div>
-    
+
     <!-- Tutorial Popup -->
     <div id="tutorialModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-slate-800 rounded-3xl max-w-2xl w-full p-8 border border-purple-500/20 shadow-2xl shadow-purple-500/10 relative">
@@ -81,19 +81,19 @@
             <div id="gameOverIcon" class="mb-6">
                 <!-- Icon will be inserted by JS -->
             </div>
-            
+
             <h2 id="gameOverTitle" class="text-3xl font-bold text-white mb-4">
                 <!-- Title will be inserted by JS -->
             </h2>
-            
+
             <p id="gameOverMessage" class="text-slate-300 text-lg mb-8">
                 <!-- Message will be inserted by JS -->
             </p>
-            
+
             <div class="flex gap-3">
-                <a href="/" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white py-3 px-6 rounded-xl font-bold transition-colors">
+                <button onclick="window.location.href='/'" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white py-3 px-6 rounded-xl font-bold transition-colors">
                     Ana Sayfa
-                </a>
+                </button>
                 <button onclick="location.reload()" class="flex-1 bg-purple-500 hover:bg-purple-400 text-white py-3 px-6 rounded-xl font-bold transition-colors">
                     Yeniden Oyna
                 </button>
@@ -115,15 +115,15 @@
         foreach ($rows as $row): ?>
             <div class="flex justify-center gap-1 sm:gap-1.5 mb-1.5 sm:mb-2">
                 <?php if ($row === $rows[2]): ?>
-                    <button onclick="game.handleKey('ENTER')" class="px-2 sm:px-3 py-3 sm:py-4 rounded font-bold bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-xs sm:text-sm touch-manipulation">ENTER</button>
+                    <button onclick="game.handleKey('ENTER')" class="px-3 sm:px-4 py-4 sm:py-5 rounded font-bold bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-sm sm:text-base select-none">ENTER</button>
                 <?php endif; ?>
                 <?php foreach (str_split_unicode($row) as $key): ?>
-                    <button onclick="game.handleKey('<?= $key ?>')" class="w-7 h-12 sm:w-10 sm:h-14 rounded font-bold bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-sm sm:text-base transition-colors touch-manipulation" data-key="<?= $key ?>">
+                    <button onclick="game.handleKey('<?= $key ?>')" class="w-9 h-14 sm:w-11 sm:h-16 rounded font-bold bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-base sm:text-lg transition-colors select-none" data-key="<?= $key ?>">
                         <?= $key ?>
                     </button>
                 <?php endforeach; ?>
                 <?php if ($row === $rows[2]): ?>
-                    <button onclick="game.handleKey('BACKSPACE')" class="px-2 sm:px-3 py-3 sm:py-4 rounded font-bold bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-xs sm:text-sm touch-manipulation">⌫</button>
+                    <button onclick="game.handleKey('BACKSPACE')" class="px-3 sm:px-4 py-4 sm:py-5 rounded font-bold bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-sm sm:text-base select-none">⌫</button>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
@@ -133,7 +133,7 @@
 <script>
     const targetLength = <?= $targetLength ?>;
     const game = new WordleGame(targetLength);
-    
+
     // Mobil cihazlarda fiziksel klavyeyi devre dışı bırak
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     if (isMobile) {
@@ -143,9 +143,17 @@
                 e.target.blur();
             }
         });
-        
+
         // Fiziksel klavye eventlerini devre dışı bırak
         document.removeEventListener('keydown', game.physicalKeyboardHandler);
+
+        // Klavye butonlarına touchstart event'i ekle (daha hızlı tepki için)
+        document.querySelectorAll('#keyboard button').forEach(button => {
+            button.addEventListener('touchstart', (e) => {
+                e.preventDefault(); // onclick'in de çalışmasını engelle
+                button.click(); // onclick event'ini tetikle
+            }, { passive: false });
+        });
     }
 
     // Tutorial Popup Functions
@@ -161,16 +169,12 @@
         localStorage.setItem('wordle_tutorial_seen', 'true');
         closeTutorial();
     }
-
-    // Sayfa yüklendiğinde kontrol et
     window.addEventListener('DOMContentLoaded', () => {
         const tutorialSeen = localStorage.getItem('wordle_tutorial_seen');
         if (!tutorialSeen) {
             setTimeout(() => showTutorial(), 500);
         }
     });
-
-    // ESC tuşu ile kapatma
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeTutorial();

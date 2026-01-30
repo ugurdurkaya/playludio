@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <title><?= $title ?? 'Play Ludio | Eğlenceli Kelime Oyunları' ?></title>
     <meta name="description" content="<?= $seo_description ?? 'Play Ludio ile Türkçe kelime oyunları oyna! Wordle ve daha fazlası.' ?>">
     <meta name="keywords" content="<?= $seo_keywords ?? 'wordle türkçe, kelime oyunu, online oyun' ?>">
@@ -49,8 +49,8 @@
     </main>
     <footer class="border-t border-white/5 py-16 bg-[#0a0f1d]">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
-                <a href="/">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 items-center">
+                <a href="/" class="flex justify-center md:justify-start">
                     <div class="flex items-center gap-3">
                         <img src="/assets/images/logo.png" alt="Play Ludio" class="w-30 h-10">
                     </div>
@@ -60,19 +60,16 @@
                     <a href="#" class="hover:text-white transition-colors">Koşullar</a>
                     <a href="#" class="hover:text-white transition-colors">Destek</a>
                 </div>
-                <div class="flex justify-end gap-4">
-                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-purple-500 hover:text-[#0f172a] transition-all text-slate-400">
-                        <i class="mdi mdi-twitter text-xl"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-purple-500 hover:text-[#0f172a] transition-all text-slate-400">
+                <div class="flex justify-center md:justify-end gap-4">
+                    <a href="https://github.com/ugurdurkaya" target="_blank" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-purple-500 hover:text-[#0f172a] transition-all text-slate-400">
                         <i class="mdi mdi-github text-xl"></i>
                     </a>
-                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-purple-500 hover:text-[#0f172a] transition-all text-slate-400">
-                        <i class="mdi mdi-discord text-xl"></i>
+                    <a href="https://instagram.com/ugurismaildurkaya" target="_blank" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-purple-500 hover:text-[#0f172a] transition-all text-slate-400">
+                        <i class="mdi mdi-instagram text-xl"></i>
                     </a>
                 </div>
             </div>
-            <div class="mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-xs font-bold uppercase tracking-widest">
+            <div class="mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-xs font-bold tracking-widest">
                 &copy; <script>document.write(new Date().getFullYear());</script> PlayLudio. Tüm hakları saklıdır.
             </div>
         </div>
